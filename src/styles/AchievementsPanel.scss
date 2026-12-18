@@ -1,0 +1,201 @@
+@use 'variables' as *;
+
+.achievements-panel {
+    position: fixed;
+    top: 0;
+    right: 24px;
+    width: 300px;
+    filter: drop-shadow(0 8px 24px rgba(15, 23, 42, 0.12)) drop-shadow(0 0 12px rgba(16, 185, 129, 0.18));
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-100%);
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+    z-index: 95;
+
+    &.open {
+        opacity: 1;
+        pointer-events: auto;
+        transform: translateY(0);
+    }
+
+    .achievements-card {
+        position: relative;
+        width: 100%;
+        padding: 18px 16px 20px;
+        background: linear-gradient(155deg, rgba(255, 255, 255, 0.97), rgba(240, 253, 248, 0.98));
+        overflow: hidden;
+        border: 1px solid $cyber-border;
+        clip-path: polygon(0 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 14px 100%, 0 calc(100% - 14px));
+
+        &::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(rgba(5, 150, 105, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(2, 132, 199, 0.05) 1px, transparent 1px);
+            background-size: 16px 16px;
+            z-index: 0;
+            pointer-events: none;
+        }
+    }
+
+    .achievements-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 12px;
+        padding-bottom: 8px;
+        border-bottom: 1px dashed rgba(5, 150, 105, 0.35);
+        position: relative;
+        z-index: 1;
+
+        h3 {
+            margin: 0;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1.6px;
+            color: $cyber-green;
+            font-family: $font-mono;
+        }
+
+        .close-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 24px;
+            height: 24px;
+            background: #ffffff;
+            border: 1px solid rgba(5, 150, 105, 0.35);
+            cursor: pointer;
+            opacity: 0.85;
+            transition: transform 0.2s, opacity 0.2s, border-color 0.2s, background 0.2s;
+
+            svg {
+                width: 14px;
+                height: 14px;
+                stroke: $cyber-green;
+                stroke-width: 2.5;
+                fill: none;
+                stroke-linecap: round;
+            }
+
+            &:hover {
+                opacity: 1;
+                border-color: $cyber-green;
+                background: #ecfdf5;
+                transform: scale(1.08);
+            }
+
+            &:active {
+                transform: scale(0.95);
+            }
+        }
+    }
+
+    .achievements-list {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        position: relative;
+        z-index: 1;
+        max-height: 50vh;
+        overflow-y: auto;
+        padding-right: 4px;
+
+        scrollbar-width: thin;
+        scrollbar-color: rgba(5, 150, 105, 0.4) transparent;
+
+        &::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        &::-webkit-scrollbar-thumb {
+            background-color: rgba(5, 150, 105, 0.4);
+            border-radius: 2px;
+        }
+    }
+
+    .achievement-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 7px 9px;
+        background: #ffffff;
+        border: 1px solid rgba(5, 150, 105, 0.16);
+        transition: transform 0.2s ease, border-color 0.2s ease;
+
+        &.unlocked {
+            border-color: rgba(5, 150, 105, 0.55);
+            background: linear-gradient(135deg, #ecfdf5, #f0f9ff);
+            box-shadow: 0 2px 8px rgba(16, 185, 129, 0.12);
+        }
+
+        &.locked {
+            opacity: 0.68;
+            background: #f8fafc;
+
+            .achievement-title {
+                color: $cyber-muted;
+            }
+
+            .achievement-label {
+                color: #64748b;
+            }
+        }
+
+        .achievement-icon {
+            width: 26px;
+            height: 26px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+
+            svg {
+                width: 100%;
+                height: 100%;
+            }
+        }
+
+        .achievement-text {
+            display: flex;
+            flex-direction: column;
+
+            .achievement-title {
+                font-family: $font-mono;
+                font-size: 12px;
+                font-weight: 700;
+                color: $cyber-green;
+                letter-spacing: 0.8px;
+                margin-bottom: 2px;
+            }
+
+            .achievement-label {
+                font-family: $font-mono;
+                font-size: 11px;
+                color: $cyber-text;
+                line-height: 1.3;
+            }
+        }
+    }
+
+    .achievements-footer {
+        margin-top: 12px;
+        padding-top: 10px;
+        border-top: 1px dashed rgba(5, 150, 105, 0.35);
+        text-align: center;
+        font-family: $font-mono;
+        font-weight: 700;
+        font-size: 11px;
+        letter-spacing: 1.5px;
+        color: $cyber-cyan;
+        position: relative;
+        z-index: 1;
+    }
+
+    @media (max-width: 768px) {
+        right: 16px;
+        width: 270px;
+    }
+}

@@ -1,0 +1,755 @@
+// NavigationUI Styles - Cybersecurity Tactical HUD
+@use 'variables' as *;
+
+.navigation-ui {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 100;
+
+    button,
+    .map-panel,
+    .audio-panel,
+    .menu-overlay {
+        pointer-events: auto;
+    }
+}
+
+// === BUTTONS BASE STYLE ===
+.nav-btn {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 55px;
+    padding-top: 8px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.2s ease, filter 0.2s ease;
+    overflow: visible;
+
+    &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background:
+            linear-gradient(155deg, rgba(255, 255, 255, 0.96), rgba(240, 253, 248, 0.97)),
+            linear-gradient(rgba(5, 150, 105, 0.05) 1px, transparent 1px);
+        z-index: -1;
+        clip-path: polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0 calc(100% - 10px));
+    }
+
+    &::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 55' preserveAspectRatio='none'%3E%3Cpath d='M0 0 L50 0 L50 45 L40 55 L10 55 L0 45 Z' fill='none' stroke='%23059669' stroke-width='1.5'/%3E%3C/svg%3E");
+        background-size: 100% 100%;
+    }
+
+    filter: drop-shadow(0 4px 12px rgba(15, 23, 42, 0.12)) drop-shadow(0 0 8px rgba(16, 185, 129, 0.18));
+
+    &:hover {
+        transform: translateY(-2px);
+        filter: drop-shadow(0 6px 14px rgba(15, 23, 42, 0.15)) drop-shadow(0 0 12px rgba(16, 185, 129, 0.35));
+    }
+
+    &:active {
+        transform: translateY(1px);
+    }
+
+    svg {
+        width: 22px;
+        height: 22px;
+        fill: none;
+        stroke: $cyber-green;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        z-index: 1;
+    }
+}
+
+// === BACK BUTTON ===
+.back-btn {
+    position: fixed;
+    top: 0; // Starts from top edge
+    left: 24px;
+    animation: fadeSlideDown 0.3s ease-out;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+
+    // Slide up when exiting
+    &.exiting {
+        transform: translateY(-100%);
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    @keyframes fadeSlideDown {
+        from {
+            opacity: 0;
+            transform: translateY(-20px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+}
+
+// === RIGHT SIDE CONTROLS ===
+.nav-controls {
+    position: fixed;
+    top: 0; // Starts from top edge
+    right: 24px;
+    display: flex;
+    gap: 12px;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+    animation: slideDownEntrance 0.4s ease-out;
+
+    @keyframes slideDownEntrance {
+        from {
+            opacity: 0;
+            transform: translateY(-100%);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    // Slide up when menu is open
+    &.menu-open {
+        transform: translateY(-100%);
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    // Slide up gracefully when inspecting an item
+    &.ui-hidden {
+        transform: translateY(-120%);
+        opacity: 0;
+        pointer-events: none;
+        transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+    }
+
+}
+
+// === HAMBURGER BUTTON ===
+.hamburger-btn {
+    .hamburger-icon {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        width: 20px;
+
+        span {
+            display: block;
+            height: 2px;
+            width: 100%;
+            background: $cyber-green;
+            border-radius: 2px;
+            box-shadow: 0 0 6px rgba(0, 255, 136, 0.5);
+        }
+    }
+}
+
+// === MAP PANEL ===
+.map-panel {
+    position: fixed;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%) translateY(-100%);
+    width: 90%;
+    max-width: 520px;
+    border: none;
+    border-radius: 0;
+    filter: drop-shadow(0 12px 28px rgba(15, 23, 42, 0.14)) drop-shadow(0 0 14px rgba(16, 185, 129, 0.18));
+
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+        opacity 0.3s ease;
+
+    &.open {
+        opacity: 1;
+        pointer-events: auto;
+        transform: translateX(-50%) translateY(0);
+    }
+
+    .map-content-clipped {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        padding: 20px;
+        padding-bottom: 26px;
+        background: linear-gradient(155deg, rgba(255, 255, 255, 0.98), rgba(240, 253, 248, 0.98));
+
+        &::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(rgba(5, 150, 105, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(2, 132, 199, 0.05) 1px, transparent 1px);
+            background-size: 16px 16px;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        clip-path: polygon(0 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 16px 100%, 0 calc(100% - 16px));
+    }
+
+    .map-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 14px;
+        padding-bottom: 10px;
+        border-bottom: 1px dashed rgba(5, 150, 105, 0.35);
+        position: relative;
+        z-index: 1;
+
+        h3 {
+            margin: 0;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: $cyber-green;
+            font-family: $font-mono;
+        }
+
+        .close-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 28px;
+            background: #ffffff;
+            border: 1px solid rgba(5, 150, 105, 0.35);
+            cursor: pointer;
+            transition: transform 0.2s ease, opacity 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+            opacity: 0.9;
+
+            svg {
+                width: 16px;
+                height: 16px;
+                fill: none;
+                stroke: $cyber-green;
+                stroke-width: 2.5;
+                stroke-linecap: round;
+            }
+
+            &:hover {
+                opacity: 1;
+                background: #ecfdf5;
+                border-color: $cyber-green;
+                transform: scale(1.08);
+            }
+
+            &:active {
+                transform: scale(0.95);
+            }
+        }
+    }
+
+    .map-container {
+        position: relative;
+        width: 100%;
+        border-radius: 4px;
+        overflow: hidden;
+        border: 1px solid rgba(5, 150, 105, 0.35);
+        background: #f8fcfa;
+        z-index: 1;
+    }
+
+    .map-radar-sweep {
+        position: absolute;
+        inset: -35%;
+        background: conic-gradient(from 0deg, rgba(16, 185, 129, 0.16) 0deg, rgba(14, 165, 233, 0.08) 42deg, transparent 75deg);
+        animation: radarRotate 5.5s linear infinite;
+        pointer-events: none;
+        z-index: 1;
+    }
+
+    @keyframes radarRotate {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+    }
+
+    .map-image {
+        display: block;
+        width: 100%;
+        height: auto;
+        pointer-events: none;
+        opacity: 0.95;
+    }
+
+    .painted-map-layer {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 2;
+        filter: saturate(1.25) drop-shadow(0 0 6px rgba(16, 185, 129, 0.3));
+    }
+
+    // === HOVER ZONES — 4 quadrants ===
+    .map-hover-zone {
+        position: absolute;
+        z-index: 2;
+        cursor: pointer;
+        // Reset button defaults (these are now <button> for accessibility)
+        background: transparent;
+        border: none;
+        padding: 0;
+        margin: 0;
+        outline: none;
+        appearance: none;
+        font: inherit;
+        color: inherit;
+    }
+
+    .zone-about {
+        top: 0;
+        left: 0;
+        width: 30%;
+        height: 35%;
+        //background: rgba(0, 200, 100, 0.25); // DEBUG green
+        margin-top: 20%;
+        margin-left: 10%;
+    }
+
+    .zone-gallery {
+        bottom: 0;
+        left: 0;
+        width: 30%;
+        height: 35%;
+        //background: rgba(50, 100, 255, 0.25); // DEBUG blue
+        margin-bottom: 8%;
+        margin-left: 10%;
+    }
+
+    .zone-contact {
+        top: 0;
+        right: 0;
+        width: 35%;
+        height: 25%;
+        //background: rgba(255, 50, 50, 0.25); // DEBUG red
+        margin-top: 10%;
+        margin-right: 5%;
+    }
+
+    .zone-studio {
+        bottom: 0;
+        right: 0;
+        width: 25%;
+        height: 40%;
+        //background: rgba(255, 165, 0, 0.25); // DEBUG orange
+        margin-bottom: 19%;
+        margin-right: 15%;
+    }
+
+    .map-room-label {
+        position: absolute;
+        font-family: $font-mono;
+        font-size: 0.74rem;
+        font-weight: 700;
+        color: $cyber-cyan;
+        pointer-events: none;
+        z-index: 4;
+        text-transform: uppercase;
+        letter-spacing: 1.4px;
+        transform: translate(-50%, -50%);
+        text-align: center;
+        padding: 3px 8px;
+        background: rgba(255, 255, 255, 0.94);
+        border: 1px solid rgba(2, 132, 199, 0.45);
+        box-shadow: 0 2px 8px rgba(2, 132, 199, 0.14);
+
+        &.about {
+            top: 28%;
+            left: 26%;
+        }
+
+        &.gallery {
+            top: 94%;
+            left: 26%;
+        }
+
+        &.contact {
+            top: 14%;
+            left: 76%;
+        }
+
+        &.studio {
+            top: 75%;
+            left: 72%;
+        }
+    }
+
+    .pin-slot {
+        position: absolute;
+        transform: translate(-50%, -50%);
+        width: 35px;
+        height: 35px;
+        padding: 0;
+        background: none;
+        border: none;
+        cursor: pointer;
+        transition: transform 0.2s ease;
+        z-index: 2;
+
+        .slot-image {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        &:hover {
+            transform: translate(-50%, -50%) scale(1.15);
+        }
+
+        &.active {
+            filter: drop-shadow(0 0 4px rgba(200, 50, 50, 0.5));
+        }
+    }
+
+    .pin-marker {
+        position: absolute;
+        transform: translate(-50%, -90%);
+        width: 20px;
+        height: auto;
+        z-index: 3;
+        pointer-events: none;
+        transition: left 0.4s ease, top 0.4s ease;
+
+        .pin-image {
+            width: 100%;
+            height: auto;
+            filter: drop-shadow(2px 2px 2px rgba(0, 0, 0, 0.3));
+        }
+    }
+}
+
+// === AUDIO PANEL ===
+.audio-panel {
+    position: fixed;
+    top: 0;
+    right: 24px;
+    width: 220px;
+    filter: drop-shadow(0 4px 15px rgba(0, 0, 0, 0.15));
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-100%);
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+    z-index: 95;
+
+    &.open {
+        opacity: 1;
+        pointer-events: auto;
+        transform: translateY(0);
+    }
+
+    .audio-card {
+        position: relative;
+        width: 100%;
+        padding: 18px 16px 20px;
+        background: linear-gradient(155deg, rgba(255, 255, 255, 0.98), rgba(240, 253, 248, 0.98));
+        overflow: hidden;
+
+        &::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(rgba(5, 150, 105, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(2, 132, 199, 0.05) 1px, transparent 1px);
+            background-size: 16px 16px;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        &::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 10;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0 L100 0 L100 90 L90 100 L10 100 L0 90 Z' fill='none' stroke='%23059669' stroke-width='1.2'/%3E%3C/svg%3E");
+            background-size: 100% 100%;
+        }
+
+        clip-path: polygon(0 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 14px 100%, 0 calc(100% - 14px));
+    }
+
+    .audio-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 12px;
+        padding-bottom: 8px;
+        border-bottom: 1px dashed rgba(5, 150, 105, 0.35);
+        position: relative;
+        z-index: 1;
+
+        h3 {
+            margin: 0;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1.6px;
+            color: $cyber-green;
+            font-family: $font-mono;
+        }
+
+        .close-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 24px;
+            height: 24px;
+            background: #ffffff;
+            border: 1px solid rgba(5, 150, 105, 0.35);
+            cursor: pointer;
+            opacity: 0.9;
+            transition: transform 0.2s, opacity 0.2s, border-color 0.2s, background 0.2s;
+
+            svg {
+                width: 14px;
+                height: 14px;
+                stroke: $cyber-green;
+                stroke-width: 2.5;
+                fill: none;
+                stroke-linecap: round;
+            }
+
+            &:hover {
+                opacity: 1;
+                background: #ecfdf5;
+                border-color: $cyber-green;
+                transform: scale(1.08);
+            }
+
+            &:active {
+                transform: scale(0.95);
+            }
+        }
+    }
+
+    .audio-sliders-container {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        position: relative;
+        z-index: 1;
+
+        .slider-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+
+            .slider-label {
+                display: flex;
+                justify-content: space-between;
+                font-family: $font-mono;
+                font-size: 12px;
+                color: $cyber-text;
+                font-weight: 600;
+            }
+
+            .paper-slider {
+                appearance: none;
+                width: 100%;
+                height: 4px;
+                background: rgba(5, 150, 105, 0.22);
+                border-radius: 2px;
+                outline: none;
+                cursor: pointer;
+
+                &::-webkit-slider-thumb {
+                    appearance: none;
+                    width: 14px;
+                    height: 14px;
+                    border-radius: 2px;
+                    background: $cyber-green;
+                    cursor: pointer;
+                    box-shadow: 0 2px 8px rgba(5, 150, 105, 0.35);
+                }
+
+                &::-moz-range-thumb {
+                    width: 14px;
+                    height: 14px;
+                    border-radius: 2px;
+                    background: $cyber-green;
+                    cursor: pointer;
+                    box-shadow: 0 2px 8px rgba(5, 150, 105, 0.35);
+                    border: none;
+                }
+            }
+        }
+    }
+}
+
+// === MENU OVERLAY ===
+.menu-overlay {
+    position: fixed;
+    inset: 0;
+    background: transparent;
+    z-index: -1;
+}
+
+// === SHARED HINT ANIMATION ===
+@keyframes hintFadeIn {
+    from {
+        opacity: 0;
+        transform: translateX(-50%) translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+    }
+}
+
+// === ENTRANCE HINT ===
+.entrance-hint {
+    position: fixed;
+    bottom: 84px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 24px;
+    padding: 12px 22px;
+    background: $cyber-panel;
+    border: 1px solid $cyber-border-strong;
+    border-radius: 4px;
+    box-shadow: 0 6px 20px rgba(16, 185, 129, 0.16);
+    font-family: $font-mono;
+    font-size: 13px;
+    color: $cyber-green;
+    pointer-events: auto;
+    animation: hintFadeIn 0.5s ease-out;
+
+    span {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+}
+
+// === CORRIDOR HINT ===
+.corridor-hint {
+    position: fixed;
+    bottom: 84px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 24px;
+    padding: 12px 22px;
+    background: $cyber-panel;
+    border: 1px solid $cyber-border-strong;
+    border-radius: 4px;
+    box-shadow: 0 6px 20px rgba(16, 185, 129, 0.16);
+    font-family: $font-mono;
+    font-size: 13px;
+    color: $cyber-green;
+    pointer-events: auto;
+    animation: corridorHintFadeIn 0.5s ease-out, corridorHintFadeOut 0.5s ease-out 3.5s forwards;
+
+    span {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    @keyframes corridorHintFadeIn {
+        from {
+            opacity: 0;
+            transform: translateX(-50%) translateY(20px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+    }
+
+    @keyframes corridorHintFadeOut {
+        to {
+            opacity: 0;
+            transform: translateX(-50%) translateY(10px);
+        }
+    }
+}
+
+// === RESPONSIVE ===
+@media (max-width: 768px) {
+    .nav-btn {
+        width: 45px;
+        height: 50px;
+    }
+
+    .back-btn {
+        left: 16px;
+    }
+
+    .nav-controls {
+        right: 16px;
+        gap: 8px;
+    }
+
+    .audio-panel {
+        right: 16px;
+    }
+
+    .map-panel {
+        width: 95%;
+        max-width: none;
+
+        .map-header h3 {
+            font-size: 14px;
+        }
+
+        .close-btn {
+            width: 28px;
+            height: 28px;
+        }
+    }
+
+    .entrance-hint {
+        gap: 8px;
+        bottom: 24px;
+        padding: 12px 20px;
+        font-size: 13px;
+    }
+
+    .corridor-hint {
+        gap: 8px;
+        bottom: 24px;
+        padding: 12px 20px;
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 480px) {
+    .map-panel {
+        width: 100%;
+    }
+}

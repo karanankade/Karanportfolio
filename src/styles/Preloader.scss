@@ -1,0 +1,473 @@
+// =============================================================================
+// PRELOADER STYLES - Light Cybersecurity Engineer Boot Station & Split Tear
+// =============================================================================
+
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.preloader {
+    @include fullscreen;
+    z-index: $z-preloader;
+    pointer-events: auto;
+    cursor: auto;
+    overflow: hidden;
+
+    &__half {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        width: 100%;
+        height: 100%;
+        background-color: #fbfefd;
+        background-image:
+            radial-gradient(circle at 50% 48%, rgba(16, 185, 129, 0.14) 0%, rgba(14, 165, 233, 0.06) 44%, transparent 72%),
+            linear-gradient(rgba(5, 150, 105, 0.06) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(2, 132, 199, 0.06) 1px, transparent 1px);
+        background-size: 100% 100%, 34px 34px, 34px 34px;
+        background-position: center;
+        will-change: transform;
+    }
+
+    &__half--left {
+        left: 0;
+    }
+
+    &__half--right {
+        right: 0;
+    }
+
+    &__circuit-bg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 2;
+    }
+
+    // -------------------------------------------------------------------------
+    // Top Command Header
+    // -------------------------------------------------------------------------
+    &__top-header {
+        position: absolute;
+        top: 28px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        z-index: 22;
+        pointer-events: none;
+        max-width: 92vw;
+    }
+
+    &__eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 5px 14px;
+        background: rgba(255, 255, 255, 0.9);
+        border: 1px solid rgba(5, 150, 105, 0.28);
+        border-radius: 999px;
+        font-family: $font-mono;
+        font-size: 0.68rem;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        color: $cyber-green;
+        box-shadow: 0 4px 14px rgba(5, 150, 105, 0.08);
+        white-space: nowrap;
+    }
+
+    &__live-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #10b981;
+        box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+        animation: pulseLive 1.8s ease-in-out infinite;
+    }
+
+    &__identity-row {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    &__eng-name {
+        font-family: $font-mono;
+        font-size: 0.88rem;
+        letter-spacing: 0.12em;
+        color: #0f172a;
+    }
+
+    &__cert-row {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    &__cert-pill {
+        padding: 2px 8px;
+        border-radius: 5px;
+        background: #ecfeff;
+        border: 1px solid rgba(2, 132, 199, 0.3);
+        font-family: $font-mono;
+        font-size: 0.62rem;
+        font-weight: 700;
+        color: $cyber-cyan;
+        letter-spacing: 0.08em;
+    }
+
+    // -------------------------------------------------------------------------
+    // Side Telemetry Cards
+    // -------------------------------------------------------------------------
+    &__telemetry {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-54%);
+        width: 224px;
+        padding: 12px 14px;
+        background: rgba(255, 255, 255, 0.88);
+        border: 1px solid rgba(14, 165, 233, 0.25);
+        border-radius: 10px;
+        box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+        font-family: $font-mono;
+        z-index: 20;
+        pointer-events: none;
+
+        &--left {
+            left: clamp(24px, 5vw, 72px);
+            border-left: 3px solid #10b981;
+        }
+
+        &--right {
+            right: clamp(24px, 5vw, 72px);
+            border-right: 3px solid #0ea5e9;
+        }
+    }
+
+    &__panel-title {
+        font-size: 0.62rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        color: $cyber-cyan;
+        margin-bottom: 8px;
+        padding-bottom: 5px;
+        border-bottom: 1px dashed rgba(2, 132, 199, 0.22);
+    }
+
+    &__kv {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 0.64rem;
+        line-height: 1.65;
+
+        span {
+            color: #64748b;
+        }
+
+        em {
+            font-style: normal;
+            font-weight: 700;
+            color: $cyber-green;
+        }
+    }
+
+    &__eq-bars {
+        display: flex;
+        align-items: flex-end;
+        gap: 4px;
+        height: 18px;
+        margin-top: 8px;
+
+        span {
+            flex: 1;
+            border-radius: 3px;
+            background: linear-gradient(to top, #10b981, #38bdf8);
+            animation: eqBounce 1.3s ease-in-out infinite alternate;
+
+            &:nth-child(2) { animation-delay: 0.15s; height: 75%; }
+            &:nth-child(3) { animation-delay: 0.35s; height: 95%; }
+            &:nth-child(4) { animation-delay: 0.2s; height: 55%; }
+            &:nth-child(5) { animation-delay: 0.45s; height: 85%; }
+            &:nth-child(6) { animation-delay: 0.1s; height: 65%; }
+            &:nth-child(7) { animation-delay: 0.3s; height: 80%; }
+        }
+    }
+
+    &__wave-svg {
+        width: 100%;
+        height: 44px;
+        background: rgba(240, 249, 255, 0.7);
+        border-radius: 6px;
+        border: 1px solid rgba(14, 165, 233, 0.16);
+        margin-bottom: 8px;
+    }
+
+    &__audit-badges {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+
+        span {
+            padding: 2px 6px;
+            border-radius: 4px;
+            background: #ecfdf5;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            font-size: 0.56rem;
+            font-weight: 700;
+            color: #047857;
+        }
+    }
+
+    // -------------------------------------------------------------------------
+    // Center Cyber Radar Hub & Boot Stack
+    // -------------------------------------------------------------------------
+    &__center-hub {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -48%);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        z-index: 24;
+        pointer-events: none;
+    }
+
+    &__radar-wrap {
+        position: relative;
+        width: 210px;
+        height: 210px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    &__ring {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        pointer-events: none;
+    }
+
+    &__radar-sweep {
+        position: absolute;
+        width: 174px;
+        height: 174px;
+        border-radius: 50%;
+        background: conic-gradient(
+            from 0deg,
+            rgba(16, 185, 129, 0.24) 0deg,
+            rgba(14, 165, 233, 0.08) 48deg,
+            transparent 95deg,
+            transparent 360deg
+        );
+        animation: spinCW 3.8s linear infinite;
+    }
+
+    &__radar-svg {
+        position: relative;
+        z-index: 2;
+        overflow: visible;
+    }
+
+    &__spin-cw {
+        transform-origin: 70px 70px;
+        animation: spinCW 12s linear infinite;
+    }
+
+    &__spin-ccw {
+        transform-origin: 70px 70px;
+        animation: spinCCW 7s linear infinite;
+    }
+
+    &__percentage {
+        position: relative;
+        z-index: 6;
+        font-family: $font-mono;
+        font-size: 2.05rem;
+        font-weight: 800;
+        color: $cyber-green;
+        text-shadow: 0 2px 12px rgba(16, 185, 129, 0.24);
+    }
+
+    &__boot-stack {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 9px;
+        margin-top: 8px;
+    }
+
+    &__boot-meta {
+        padding: 6px 16px;
+        background: rgba(255, 255, 255, 0.94);
+        border: 1px solid rgba(5, 150, 105, 0.35);
+        border-radius: 999px;
+        text-align: center;
+        font-family: $font-mono;
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: $cyber-cyan;
+        box-shadow: 0 4px 14px rgba(2, 132, 199, 0.12);
+        white-space: nowrap;
+        animation: bootPulse 2s ease-in-out infinite;
+    }
+
+    &__progress-track {
+        width: 260px;
+        height: 7px;
+        border-radius: 999px;
+        background: rgba(203, 213, 225, 0.45);
+        border: 1px solid rgba(14, 165, 233, 0.28);
+        overflow: hidden;
+    }
+
+    &__progress-fill {
+        height: 100%;
+        border-radius: 999px;
+        background: linear-gradient(90deg, #10b981, #0ea5e9);
+        transition: width 0.08s linear;
+    }
+
+    &__stage-text {
+        font-family: $font-mono;
+        font-size: 0.66rem;
+        font-weight: 600;
+        letter-spacing: 0.1em;
+        color: #475569;
+        text-align: center;
+        white-space: nowrap;
+    }
+
+    // -------------------------------------------------------------------------
+    // Bottom Cybersecurity Arsenal Strip
+    // -------------------------------------------------------------------------
+    &__arsenal {
+        position: absolute;
+        bottom: 26px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+        z-index: 22;
+        pointer-events: none;
+        width: max-content;
+        max-width: 94vw;
+    }
+
+    &__mod-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 5px 10px;
+        background: rgba(255, 255, 255, 0.85);
+        border: 1px solid rgba(148, 163, 184, 0.35);
+        border-radius: 6px;
+        font-family: $font-mono;
+        font-size: 0.62rem;
+        font-weight: 700;
+        color: #64748b;
+        transition: all 0.25s ease;
+
+        &[data-active='true'] {
+            background: #ecfdf5;
+            border-color: rgba(16, 185, 129, 0.48);
+            color: #047857;
+            box-shadow: 0 2px 10px rgba(16, 185, 129, 0.15);
+
+            .preloader__mod-code {
+                color: #0284c7;
+            }
+
+            .preloader__mod-dot {
+                background: #10b981;
+                box-shadow: 0 0 6px rgba(16, 185, 129, 0.55);
+            }
+        }
+    }
+
+    &__mod-code {
+        opacity: 0.7;
+    }
+
+    &__mod-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: #cbd5e1;
+    }
+
+    // -------------------------------------------------------------------------
+    // Responsive Adjustments
+    // -------------------------------------------------------------------------
+    @media (max-width: 960px) {
+        &__telemetry {
+            display: none;
+        }
+    }
+
+    @media (max-width: 600px) {
+        &__eyebrow {
+            font-size: 0.56rem;
+            letter-spacing: 0.08em;
+        }
+
+        &__radar-wrap {
+            width: 170px;
+            height: 170px;
+        }
+
+        &__radar-sweep {
+            width: 140px;
+            height: 140px;
+        }
+
+        &__arsenal {
+            bottom: 16px;
+            gap: 5px;
+        }
+
+        &__mod-pill {
+            font-size: 0.55rem;
+            padding: 4px 7px;
+        }
+    }
+
+    @keyframes bootPulse {
+        0%, 100% { box-shadow: 0 4px 14px rgba(2, 132, 199, 0.12); }
+        50% { box-shadow: 0 4px 20px rgba(16, 185, 129, 0.26); }
+    }
+
+    @keyframes spinCW {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+    }
+
+    @keyframes spinCCW {
+        0% { transform: rotate(360deg); }
+        100% { transform: rotate(0deg); }
+    }
+
+    @keyframes eqBounce {
+        0% { height: 28%; }
+        100% { height: 95%; }
+    }
+
+    @keyframes pulseLive {
+        0%, 100% { opacity: 1; transform: scale(1); }
+        50% { opacity: 0.65; transform: scale(1.2); }
+    }
+}
